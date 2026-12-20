@@ -1,3 +1,3 @@
-# ZimaOS
+# ZimaOS_Apps
 
-Repositorio privado del proyecto ZimaOS.
+Repositorio de templates de aplicaciones para ZimaOS.

@@ -1,4 +1,4 @@
-name: Publish ZimaOS store to GitHub Pages
+name: Publish 502 Appstore to GitHub Pages
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - "supported-languages.json"
       - "category-list.json"
       - "recommend-list.json"
+      - "CNAME"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
 
@@ -32,7 +33,7 @@ jobs:
         with:
           source: .
           output: dist
-          base-url: https://rodmontgt.github.io/ZimaOS_Apps
+          base-url: https://appstore.502042.xyz
 
       - name: Build legacy v1 packages
         run: python scripts/build_legacy_store.py
@@ -46,6 +47,7 @@ jobs:
           cp -R dist/. _site/
           cp -R Apps _site/Apps
           cp store-config.json supported-languages.json category-list.json recommend-list.json _site/
+          cp CNAME _site/CNAME
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "store_id": "rodmontgt-zimaos-apps",
+  "store_id": "502-appstore",
   "name": {
-    "en_US": "ZimaOS Apps"
+    "en_US": "502 Appstore for ZimaOS/CasaOS"
   },
   "description": {
-    "en_US": "Third-party Docker app templates for ZimaOS v2 and ZimaOS 1.x/CasaOS v1 clients."
+    "en_US": "Independent third-party app templates for ZimaOS and CasaOS. Not affiliated with or endorsed by IceWhale, ZimaOS or CasaOS."
   },
-  "maintainer": "rodmontgt",
-  "url": "https://github.com/rodmontgt/ZimaOS_Apps"
+  "maintainer": "502 Appstore",
+  "url": "https://github.com/rodmontgt/502-Appstore"
 }

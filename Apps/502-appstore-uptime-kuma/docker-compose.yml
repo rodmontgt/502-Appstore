@@ -1,4 +1,4 @@
-name: uptime-kuma
+name: 502-appstore-uptime-kuma
 services:
   uptime-kuma:
     image: louislam/uptime-kuma:2.5.13-slim
@@ -14,7 +14,7 @@ services:
           memory: 256M
 
 x-casaos:
-  id: com.rodmontgt.uptime-kuma
+  id: xyz.502042.appstore.uptime-kuma
   version: "2.5.13"
   update_at: "2026-12-01"
   architectures:
@@ -22,13 +22,13 @@ x-casaos:
     - arm64
     - arm
   main: uptime-kuma
-  store_app_id: uptime-kuma
-  author: rodmontgt
+  store_app_id: 502-appstore-uptime-kuma
+  author: 502 Appstore
   category: Networking
   description:
     en_US: "A self-hosted monitoring tool with status pages, notifications, and HTTP(S), TCP, DNS, and Docker monitoring."
   developer: Louis Lam
-  icon: https://rodmontgt.github.io/ZimaOS_Apps/Apps/uptime-kuma/icon.png
+  icon: https://raw.githubusercontent.com/louislam/uptime-kuma/40e3957cdcfda5ae4e32750d8f723bfa664123d3/public/icon.png
   tagline:
     en_US: A self-hosted monitoring tool
   title:

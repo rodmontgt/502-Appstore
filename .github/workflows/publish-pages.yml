@@ -1,0 +1,60 @@
+name: Publish legacy store to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Apps/**"
+      - "scripts/build_legacy_store.py"
+      - "store-config.json"
+      - "supported-languages.json"
+      - "category-list.json"
+      - "recommend-list.json"
+      - ".github/workflows/publish-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate apps and build store packages
+        run: python scripts/build_legacy_store.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp dist/AppStore*.zip _site/
+          cp -R Apps _site/Apps
+          cp store-config.json supported-languages.json category-list.json recommend-list.json _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

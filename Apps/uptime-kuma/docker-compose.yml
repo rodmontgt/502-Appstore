@@ -1,0 +1,38 @@
+name: uptime-kuma
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2-slim
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - /DATA/AppData/uptime-kuma/data:/app/data
+    deploy:
+      resources:
+        reservations:
+          memory: 256M
+
+x-casaos:
+  id: com.rodmontgt.uptime-kuma
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  main: uptime-kuma
+  store_app_id: uptime-kuma
+  author: rodmontgt
+  category: Networking
+  description:
+    en_US: "A self-hosted monitoring tool with status pages, notifications, and HTTP(S), TCP, DNS, and Docker monitoring."
+  developer: Louis Lam
+  icon: https://rodmontgt.github.io/ZimaOS_Apps/Apps/uptime-kuma/icon.png
+  tagline:
+    en_US: A self-hosted monitoring tool
+  title:
+    en_US: Uptime Kuma
+  index: /
+  port_map: "3001"
+  scheme: http
+  website: https://uptime.kuma.pet
+  repo: https://github.com/louislam/uptime-kuma

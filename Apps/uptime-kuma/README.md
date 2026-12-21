@@ -1,9 +1,10 @@
 # Uptime Kuma
 
-Template de Uptime Kuma para ZimaOS 1.x y CasaOS.
+Template de Uptime Kuma para el catálogo v2 de ZimaOS y clientes v1 de ZimaOS 1.x/CasaOS.
 
-- Aplicacion original: https://github.com/louislam/uptime-kuma
-- Imagen Docker: `louislam/uptime-kuma:2-slim`
+- Aplicación original: https://github.com/louislam/uptime-kuma
+- Imagen Docker: `louislam/uptime-kuma:2.5.13-slim`
+- Versión de la app: `2.5.13`
 - Interfaz web: puerto `3001`
 - Datos persistentes: `/DATA/AppData/uptime-kuma/data`
 

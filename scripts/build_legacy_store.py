@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APPS_DIR = ROOT / "Apps"
 DIST_DIR = ROOT / "dist"
+LEGACY_DIST_DIR = DIST_DIR / "store"
 ARCHITECTURES = ("amd64", "arm", "arm64")
 MANIFESTS = (
     "recommend-list.json",
@@ -15,7 +16,7 @@ MANIFESTS = (
     "category-list.json",
     "store-config.json",
 )
-REQUIRED_FIELDS = ("id", "main", "port_map", "icon", "title", "category")
+REQUIRED_FIELDS = ("id", "main", "port_map", "icon", "title", "category", "version")
 
 
 def load_app(compose_path: Path) -> dict:
@@ -76,7 +77,7 @@ def write_package(output_path: Path, apps: list[dict]) -> None:
             package.write(app["path"], app["relative_path"])
         for manifest in MANIFESTS:
             package.write(ROOT / manifest, manifest)
-    print(f"{output_path.name}: {len(apps)} apps")
+    print(f"{output_path.relative_to(ROOT)}: {len(apps)} apps")
 
 
 def main() -> None:
@@ -90,8 +91,10 @@ def main() -> None:
 
     apps = [load_app(compose_path) for compose_path in compose_files]
     DIST_DIR.mkdir(exist_ok=True)
+    LEGACY_DIST_DIR.mkdir(exist_ok=True)
 
     write_package(DIST_DIR / "AppStore.zip", apps)
+    write_package(LEGACY_DIST_DIR / "main.zip", apps)
     for architecture in ARCHITECTURES:
         compatible_apps = [app for app in apps if architecture in app["architectures"]]
         write_package(DIST_DIR / f"AppStore_{architecture}.zip", compatible_apps)

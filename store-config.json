@@ -5,7 +5,7 @@
     "en_US": "ZimaOS Apps"
   },
   "description": {
-    "en_US": "Third-party Docker app templates for ZimaOS 1.x and CasaOS."
+    "en_US": "Third-party Docker app templates for ZimaOS v2 and ZimaOS 1.x/CasaOS v1 clients."
   },
   "maintainer": "rodmontgt",
   "url": "https://github.com/rodmontgt/ZimaOS_Apps"

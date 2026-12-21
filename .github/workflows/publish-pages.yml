@@ -1,4 +1,4 @@
-name: Publish legacy store to GitHub Pages
+name: Publish ZimaOS store to GitHub Pages
 
 on:
   push:
@@ -27,7 +27,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate apps and build store packages
+      - name: Build v2 store catalog
+        uses: IceWhaleTech/build-appstore-action@v1
+        with:
+          source: .
+          output: dist
+          base-url: https://rodmontgt.github.io/ZimaOS_Apps
+
+      - name: Build legacy v1 packages
         run: python scripts/build_legacy_store.py
 
       - name: Configure GitHub Pages
@@ -36,9 +43,10 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp dist/AppStore*.zip _site/
+          cp -R dist/. _site/
           cp -R Apps _site/Apps
           cp store-config.json supported-languages.json category-list.json recommend-list.json _site/
+          touch _site/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

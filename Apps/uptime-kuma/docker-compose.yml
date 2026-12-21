@@ -1,7 +1,7 @@
 name: uptime-kuma
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2-slim
+    image: louislam/uptime-kuma:2.5.13-slim
     container_name: uptime-kuma
     restart: unless-stopped
     ports:
@@ -15,6 +15,8 @@ services:
 
 x-casaos:
   id: com.rodmontgt.uptime-kuma
+  version: "2.5.13"
+  update_at: "2026-12-01"
   architectures:
     - amd64
     - arm64

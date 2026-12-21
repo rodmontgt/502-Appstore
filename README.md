@@ -1,6 +1,6 @@
 # ZimaOS_Apps
 
-Tienda de terceros de templates Docker para ZimaOS 1.x y CasaOS, inspirada en CasaOS-AppStore-Play.
+Tienda de terceros de templates Docker compatible con el catálogo v2 de ZimaOS y con clientes v1 de ZimaOS 1.x/CasaOS.
 
 ## Estructura
 
@@ -8,33 +8,34 @@ Tienda de terceros de templates Docker para ZimaOS 1.x y CasaOS, inspirada en Ca
 - `Apps/<app>/`: iconos y documentación de la app.
 - `store-config.json`: identidad de la tienda.
 - `supported-languages.json`: idiomas de los metadatos.
-- `category-list.json`: categorías disponibles.
-- `recommend-list.json`: apps recomendadas.
-- `scripts/build_legacy_store.py`: valida las apps y genera los ZIP legados.
-- `.github/workflows/publish-pages.yml`: valida y publica la tienda en GitHub Pages.
+- `category-list.json`: categorías para la compatibilidad v1.
+- `recommend-list.json`: apps recomendadas para la compatibilidad v1.
+- `scripts/build_legacy_store.py`: valida las apps y genera los ZIP v1.
+- `.github/workflows/publish-pages.yml`: genera el catálogo v2 con la acción oficial, crea los ZIP v1 y publica todo en GitHub Pages.
 
 ## Agregar una app
 
 1. Crea `Apps/<nombre>/docker-compose.yml` con sus servicios Docker y un bloque raíz `x-casaos`.
-2. Define como mínimo `id`, `architectures`, `main`, `port_map`, `icon`, `title` y `category`.
+2. Define como mínimo `id`, `version`, `architectures`, `main`, `port_map`, `icon`, `title` y `category`.
 3. Agrega el icono en la carpeta de la app y usa su URL pública en `x-casaos.icon`. En GitHub Pages seguirá el patrón `https://rodmontgt.github.io/ZimaOS_Apps/Apps/<app>/<archivo>`.
 4. Actualiza las categorías y recomendaciones si es necesario.
-5. Ejecuta `python scripts/build_legacy_store.py`.
+5. Ejecuta `python scripts/build_legacy_store.py` para validar y generar los ZIP v1. El workflow ejecuta además `IceWhaleTech/build-appstore-action@v1` para generar el catálogo v2.
 
-El script requiere Docker Compose y genera en `dist/` el paquete universal y los paquetes para `amd64`, `arm` y `arm64`.
+## Importar la tienda
 
-## Publicar la tienda
+En ZimaOS, agrega esta URL en **Add community store**:
 
-El workflow publica los ZIP y los assets de `Apps/` en GitHub Pages al recibir cambios en `main`.
+`https://rodmontgt.github.io/ZimaOS_Apps/store.json`
 
-- Fuente universal: `https://rodmontgt.github.io/ZimaOS_Apps/AppStore.zip`
-- Fuente `amd64`: `https://rodmontgt.github.io/ZimaOS_Apps/AppStore_amd64.zip`
-- Fuente `arm`: `https://rodmontgt.github.io/ZimaOS_Apps/AppStore_arm.zip`
-- Fuente `arm64`: `https://rodmontgt.github.io/ZimaOS_Apps/AppStore_arm64.zip`
+El cliente descarga después `index.json` y los archivos de cada app desde la misma base URL. No uses `index.json` como URL de importación.
 
-Antes del primer despliegue, en GitHub abre **Settings > Pages > Build and deployment > Source** y selecciona **GitHub Actions**. Después agrega la URL universal, o la correspondiente a tu arquitectura, como fuente personalizada en la App Store de ZimaOS 1.x/CasaOS.
+Para clientes v1 se mantiene la fuente universal:
 
-La activación de Pages y el primer despliegue están pendientes.
+`https://rodmontgt.github.io/ZimaOS_Apps/AppStore.zip`
+
+También se publica el artefacto v1 estándar en `https://rodmontgt.github.io/ZimaOS_Apps/store/main.zip` y paquetes por arquitectura en `AppStore_amd64.zip`, `AppStore_arm.zip` y `AppStore_arm64.zip`.
+
+GitHub Pages está configurado con **Source: GitHub Actions**. Cada cambio relevante en `main` valida y publica nuevamente la tienda.
 
 ## Apps incluidas
 

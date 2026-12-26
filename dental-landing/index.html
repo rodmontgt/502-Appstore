@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lumina Dental: odontología cercana y tecnología avanzada en Madrid. Consulta nuestros servicios y solicita tu cita de demostración." />
+    <meta name="theme-color" content="#123f38" />
+    <title>Lumina Dental | Tu sonrisa, en buenas manos</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-tooth" viewBox="0 0 24 24">
+        <path d="M12 5.2C9.8 3.4 6.5 3.2 4.8 5.4c-1.5 1.9-1 4.5-.3 6.5.6 1.7.8 4.7 2 5.9 1.5 1.5 2.2-3 3.5-3s2 4.5 3.5 3c1.2-1.2 1.4-4.2 2-5.9.7-2 1.2-4.6-.3-6.5-1.7-2.2-5-2-7.2-.2Z" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z" />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3v8Z" /><path d="m8.5 12 2.2 2.2 4.8-5" />
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z" />
+      </symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+      </symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10M12 7v10" />
+      </symbol>
+      <symbol id="icon-align" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h10M4 17h16" /><circle cx="18" cy="12" r="2" />
+      </symbol>
+      <symbol id="icon-implant" viewBox="0 0 24 24">
+        <path d="M8 3h8l-1 5H9L8 3ZM9 8h6l-1 4h-4L9 8ZM10 12h4l-1 4h-2l-1-4ZM11 16h2l-1 5-1-5Z" />
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <p><svg class="icon"><use href="#icon-sparkles" /></svg> Primera revisión + limpieza <strong>59 €</strong></p>
+        <a href="tel:+34911234567"><svg class="icon"><use href="#icon-phone" /></svg> 91 123 45 67</a>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Lumina Dental, volver al inicio">
+          <span class="brand-mark"><svg class="icon"><use href="#icon-tooth" /></svg></span>
+          <span class="brand-name">lumina<span>dental</span></span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#clinica">La clínica</a>
+          <a href="#opiniones">Opiniones</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="button button-small button-primary header-cta" href="#citas">Pedir cita <svg class="icon"><use href="#icon-arrow-up" /></svg></a>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false">
+            <svg class="icon"><use id="menu-icon" href="#icon-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow-pill"><span class="status-dot"></span> Aceptamos nuevos pacientes</div>
+            <h1>Una sonrisa sana <em>lo cambia todo.</em></h1>
+            <p class="hero-lead">Odontología honesta, cercana y sin prisas en el corazón de Madrid. Te escuchamos, te explicamos y cuidamos de ti.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#citas"><svg class="icon"><use href="#icon-calendar" /></svg> Reservar mi cita</a>
+              <a class="button button-text" href="#clinica">Conocer la clínica <svg class="icon"><use href="#icon-arrow" /></svg></a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true">
+                <span class="avatar avatar-one">M</span>
+                <span class="avatar avatar-two">J</span>
+                <span class="avatar avatar-three">E</span>
+                <span class="avatar avatar-more">+</span>
+              </div>
+              <div>
+                <div class="stars" role="img" aria-label="Valoración: 4,9 sobre 5">
+                  <svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg>
+                  <strong>4,9</strong>
+                </div>
+                <p>Más de 500 sonrisas cuidadas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="hero-shape" aria-hidden="true"></div>
+            <div class="hero-image-wrap">
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Consulta dental moderna con sillón y equipamiento clínico" width="1200" height="1400" fetchpriority="high" />
+            </div>
+            <div class="floating-card floating-tech">
+              <span class="floating-icon"><svg class="icon"><use href="#icon-scan" /></svg></span>
+              <div><strong>Diagnóstico digital</strong><span>Precisión que se nota</span></div>
+            </div>
+            <a class="floating-card floating-appointment" href="#citas" aria-label="Reservar primera revisión de 45 minutos por 59 euros">
+              <span class="floating-icon"><svg class="icon"><use href="#icon-calendar" /></svg></span>
+              <div><span>Primera revisión</span><strong>45 min · 59 €</strong></div>
+              <svg class="icon floating-arrow"><use href="#icon-arrow-up" /></svg>
+            </a>
+            <svg class="hero-spark" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 2c0 25-13 38-38 38 25 0 38 13 38 38 0-25 13-38 38-38C53 40 40 27 40 2Z" /></svg>
+          </div>
+        </div>
+
+        <div class="container hero-details reveal">
+          <div class="hero-detail">
+            <span class="detail-icon"><svg class="icon"><use href="#icon-pin" /></svg></span>
+            <div><span>Estamos en Madrid</span><strong>Calle de Alcalá, 128</strong></div>
+          </div>
+          <div class="hero-detail">
+            <span class="detail-icon"><svg class="icon"><use href="#icon-clock" /></svg></span>
+            <div><span>Horario amplio</span><strong>Lun–Vie · 9:00–20:00</strong></div>
+          </div>
+          <div class="hero-detail">
+            <span class="detail-icon"><svg class="icon"><use href="#icon-heart" /></svg></span>
+            <div><span>Atención sin prisas</span><strong>Tú marcas el ritmo</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="servicios">
+        <div class="container">
+          <div class="section-heading section-heading-centered reveal">
+            <span class="eyebrow">CUIDAMOS DE TI</span>
+            <h2>Todo lo que tu sonrisa <em>necesita.</em></h2>
+            <p>Desde una revisión rutinaria hasta tratamientos más completos. Sin tecnicismos y con un plan claro desde el primer día.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card service-card-featured reveal">
+              <div class="service-card-top"><span class="service-icon"><svg class="icon"><use href="#icon-shield" /></svg></span><span class="service-number">01</span></div>
+              <h3>Revisión y limpieza</h3>
+              <p>Diagnóstico completo, limpieza profesional y pautas sencillas para prevenir problemas.</p>
+              <div class="service-footer"><span>Desde 35 €</span><button type="button" data-service="Revisión y limpieza">Reservar <svg class="icon"><use href="#icon-arrow-up" /></svg></button></div>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-card-top"><span class="service-icon"><svg class="icon"><use href="#icon-align" /></svg></span><span class="service-number">02</span></div>
+              <h3>Ortodoncia</h3>
+              <p>Alineadores invisibles y soluciones a medida para mejorar tu mordida y tu sonrisa.</p>
+              <div class="service-footer"><span>Estudio gratuito</span><button type="button" data-service="Ortodoncia">Reservar <svg class="icon"><use href="#icon-arrow-up" /></svg></button></div>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-card-top"><span class="service-icon"><svg class="icon"><use href="#icon-implant" /></svg></span><span class="service-number">03</span></div>
+              <h3>Implantes dentales</h3>
+              <p>Recupera función y confianza con tratamientos planificados digitalmente.</p>
+              <div class="service-footer"><span>1.ª consulta gratis</span><button type="button" data-service="Implantes dentales">Reservar <svg class="icon"><use href="#icon-arrow-up" /></svg></button></div>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-card-top"><span class="service-icon"><svg class="icon"><use href="#icon-sparkles" /></svg></span><span class="service-number">04</span></div>
+              <h3>Estética dental</h3>
+              <p>Blanqueamiento y carillas de aspecto natural, siempre respetando tus dientes.</p>
+              <div class="service-footer"><span>Desde 149 €</span><button type="button" data-service="Estética dental">Reservar <svg class="icon"><use href="#icon-arrow-up" /></svg></button></div>
+            </article>
+          </div>
+
+          <div class="section-assurance reveal"><svg class="icon"><use href="#icon-file" /></svg><span>Siempre recibirás un <strong>presupuesto cerrado por escrito</strong> antes de comenzar.</span></div>
+        </div>
+      </section>
+
+      <section class="section about" id="clinica">
+        <div class="container about-grid">
+          <div class="about-visual reveal">
+            <div class="about-image-wrap">
+              <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=85" alt="Profesional dental realizando una revisión con instrumental moderno" width="1000" height="1100" loading="lazy" />
+            </div>
+            <div class="experience-badge"><strong>12</strong><span>años cuidando<br />sonrisas</span></div>
+            <div class="about-dots" aria-hidden="true"></div>
+          </div>
+
+          <div class="about-copy reveal">
+            <span class="eyebrow">TU CLÍNICA DE CONFIANZA</span>
+            <h2>Ciencia y calma, <em>en la misma silla.</em></h2>
+            <p class="about-lead">Creemos que ir al dentista puede ser una experiencia tranquila. Por eso combinamos tecnología avanzada con algo igual de importante: escucharte.</p>
+            <ul class="check-list">
+              <li><span><svg class="icon"><use href="#icon-check" /></svg></span><div><strong>Diagnóstico con tecnología 3D</strong><p>Imágenes precisas para detectar lo que el ojo no ve.</p></div></li>
+              <li><span><svg class="icon"><use href="#icon-check" /></svg></span><div><strong>Explicaciones claras, decisiones tuyas</strong><p>Te mostramos todas las opciones, con sus ventajas y costes.</p></div></li>
+              <li><span><svg class="icon"><use href="#icon-check" /></svg></span><div><strong>Un equipo que te acompaña</strong><p>El mismo trato cercano en cada una de tus visitas.</p></div></li>
+            </ul>
+            <div class="doctor-card">
+              <span class="doctor-avatar">LM</span>
+              <div><strong>Dra. Lucía Mendoza</strong><span>Directora médica · Col. 28004321</span></div>
+              <svg class="icon doctor-quote"><use href="#icon-heart" /></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="container stats-row reveal">
+          <div><strong>12+</strong><span>años de experiencia</span></div>
+          <div><strong>4,9<span>/5</span></strong><span>valoración media</span></div>
+          <div><strong>98<span>%</span></strong><span>nos recomendaría</span></div>
+          <div><strong>6</strong><span>especialistas a tu lado</span></div>
+        </div>
+      </section>
+
+      <section class="section testimonials" id="opiniones">
+        <div class="container">
+          <div class="section-heading section-heading-split reveal">
+            <div><span class="eyebrow">HISTORIAS CON SONRISA</span><h2>Pacientes que ya <em>se sienten bien.</em></h2></div>
+            <p>La mejor medida de nuestro trabajo es cómo te sientes al salir por la puerta.</p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card reveal">
+              <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg></div>
+              <blockquote>“Por fin entiendo qué pasa en mi boca. Me enseñaron las imágenes, resolvieron todas mis dudas y el presupuesto no cambió ni un euro.”</blockquote>
+              <footer><span class="testimonial-avatar avatar-one">M</span><div><strong>Marta G.</strong><span>Revisión y limpieza</span></div><svg class="icon quote-mark"><use href="#icon-heart" /></svg></footer>
+            </article>
+
+            <article class="testimonial-card testimonial-card-featured reveal">
+              <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg></div>
+              <blockquote>“Llevaba años posponiendo la ortodoncia por miedo. El trato de todo el equipo lo cambió por completo. Ahora sonrío en todas las fotos.”</blockquote>
+              <footer><span class="testimonial-avatar avatar-two">J</span><div><strong>Jorge R.</strong><span>Ortodoncia invisible</span></div><svg class="icon quote-mark"><use href="#icon-heart" /></svg></footer>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <div class="stars" role="img" aria-label="5 de 5 estrellas"><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg><svg class="icon"><use href="#icon-star" /></svg></div>
+              <blockquote>“Me atendieron una urgencia el mismo día y con una calma increíble. Rápidos, claros y muy humanos. No cambiaría de clínica.”</blockquote>
+              <footer><span class="testimonial-avatar avatar-three">E</span><div><strong>Elena S.</strong><span>Urgencia dental</span></div><svg class="icon quote-mark"><use href="#icon-heart" /></svg></footer>
+            </article>
+          </div>
+          <p class="demo-caption">Opiniones ficticias incluidas como contenido de demostración.</p>
+        </div>
+      </section>
+
+      <section class="section faq" id="preguntas">
+        <div class="container faq-grid">
+          <div class="faq-heading reveal">
+            <span class="eyebrow">ANTES DE VENIR</span>
+            <h2>Preguntas con <em>respuesta clara.</em></h2>
+            <p>Si te queda cualquier otra duda, estaremos encantados de atenderte.</p>
+            <a class="text-link" href="mailto:hola@lumina-dental.es">Escríbenos <svg class="icon"><use href="#icon-arrow-up" /></svg></a>
+          </div>
+
+          <div class="faq-list reveal">
+            <details open>
+              <summary>¿Cómo es la primera visita?<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>Haremos una revisión completa, resolveremos tus dudas y, si hace falta, solicitaremos alguna prueba adicional. Antes de cualquier tratamiento recibirás un plan y un presupuesto detallados.</p>
+            </details>
+            <details>
+              <summary>¿Puedo pedir cita para una urgencia?<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>Sí. Reserva una revisión y indica en los comentarios que se trata de una urgencia. En esta demo no se gestionan avisos reales; en una clínica real, llama por teléfono para una atención inmediata.</p>
+            </details>
+            <details>
+              <summary>¿Trabajáis con seguros dentales?<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>Como datos de ejemplo, trabajaríamos con las principales aseguradoras y también ofreceríamos visitas privadas con presupuesto previo. Consulta siempre la cobertura con tu aseguradora.</p>
+            </details>
+            <details>
+              <summary>¿Qué formas de pago aceptáis?<span class="faq-plus" aria-hidden="true"></span></summary>
+              <p>La clínica ficticia acepta tarjeta, transferencia y pagos fraccionados sin intereses en tratamientos seleccionados. Las condiciones se confirmarían por escrito.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking-section" id="citas">
+        <div class="container booking-grid">
+          <div class="booking-copy reveal">
+            <span class="eyebrow eyebrow-light">TU PRIMER PASO</span>
+            <h2>Tu próxima sonrisa empieza <em>aquí.</em></h2>
+            <p>Elige el tratamiento, el día y la hora que mejor te vengan. Nosotros ponemos el resto.</p>
+            <ul class="booking-perks">
+              <li><svg class="icon"><use href="#icon-check" /></svg> Sin pagos ni compromiso</li>
+              <li><svg class="icon"><use href="#icon-check" /></svg> Confirmación en menos de 24 h laborables</li>
+              <li><svg class="icon"><use href="#icon-check" /></svg> Te ayudamos a preparar tu primera visita</li>
+            </ul>
+            <div class="booking-contact">
+              <a href="tel:+34911234567"><span><svg class="icon"><use href="#icon-phone" /></svg></span><div><small>¿Prefieres llamarnos?</small><strong>91 123 45 67</strong></div></a>
+              <div><span><svg class="icon"><use href="#icon-pin" /></svg></span><div><small>Ven a conocernos</small><strong>Calle de Alcalá, 128 · Madrid</strong></div></div>
+            </div>
+          </div>
+
+          <div class="booking-form-card reveal" id="booking-card">
+            <div class="form-heading">
+              <div><span class="eyebrow">RESERVA ONLINE</span><h3>Solicita tu cita</h3></div>
+              <span class="demo-badge">DEMO</span>
+            </div>
+            <p class="form-intro">Completa tus datos y elige cuándo quieres venir.</p>
+
+            <form id="appointment-form">
+              <div class="field field-full">
+                <label for="service">¿En qué podemos ayudarte?</label>
+                <div class="select-wrap">
+                  <select id="service" name="service" required>
+                    <option value="" selected disabled>Selecciona un tratamiento</option>
+                    <option value="Revisión y limpieza">Revisión y limpieza</option>
+                    <option value="Ortodoncia">Ortodoncia</option>
+                    <option value="Implantes dentales">Implantes dentales</option>
+                    <option value="Estética dental">Estética dental</option>
+                    <option value="Urgencia dental">Urgencia dental</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Nombre y apellidos</label>
+                  <input id="name" name="name" type="text" placeholder="Ej. Ana García" autocomplete="name" minlength="2" required />
+                </div>
+                <div class="field">
+                  <label for="phone">Teléfono</label>
+                  <input id="phone" name="phone" type="tel" placeholder="600 123 123" autocomplete="tel" inputmode="tel" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="ana@ejemplo.com" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="date">Fecha preferida</label>
+                  <input id="date" name="date" type="date" required />
+                </div>
+              </div>
+
+              <fieldset class="field field-full time-fieldset" id="time-fieldset" disabled>
+                <legend>Hora preferida</legend>
+                <div class="time-slots" id="time-slots"><p class="field-hint">Primero elige una fecha para ver la disponibilidad.</p></div>
+                <p class="field-error" id="time-error" role="alert"></p>
+              </fieldset>
+
+              <div class="field field-full">
+                <label for="notes">¿Algo que debamos saber? <span>Opcional</span></label>
+                <textarea id="notes" name="notes" rows="3" maxlength="300" placeholder="Cuéntanos brevemente el motivo de tu visita..."></textarea>
+              </div>
+
+              <label class="checkbox-field">
+                <input type="checkbox" name="privacy" required />
+                <span>He leído y acepto el tratamiento de mis datos para gestionar esta solicitud de demostración.</span>
+              </label>
+
+              <button class="button button-primary button-submit" type="submit">Solicitar cita <svg class="icon"><use href="#icon-arrow" /></svg></button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <p class="form-note"><svg class="icon"><use href="#icon-shield" /></svg><span><strong>Modo demostración:</strong> no se envía ningún dato. La solicitud se guarda solo en este navegador.</span></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="#inicio" aria-label="Lumina Dental, volver al inicio">
+            <span class="brand-mark"><svg class="icon"><use href="#icon-tooth" /></svg></span>
+            <span class="brand-name">lumina<span>dental</span></span>
+          </a>
+          <p>Odontología cercana, honesta y con la tecnología más avanzada para cuidar de tu sonrisa.</p>
+        </div>
+        <div class="footer-column"><h3>Explora</h3><a href="#servicios">Servicios</a><a href="#clinica">La clínica</a><a href="#opiniones">Opiniones</a><a href="#citas">Pedir cita</a></div>
+        <div class="footer-column"><h3>Contacto</h3><a href="tel:+34911234567">91 123 45 67</a><a href="mailto:hola@lumina-dental.es">hola@lumina-dental.es</a><span>Calle de Alcalá, 128<br />28009 Madrid</span></div>
+        <div class="footer-column"><h3>Horario</h3><span>Lunes–viernes<br /><strong>9:00–20:00</strong></span><span>Sábados<br /><strong>9:00–14:00</strong></span><span>Domingos · Cerrado</span></div>
+      </div>
+      <div class="container footer-bottom"><p>© <span id="current-year"></span> Lumina Dental. Todos los derechos reservados.</p><p>Sitio de demostración · Clínica, profesionales, precios y opiniones ficticios.</p></div>
+    </footer>
+
+    <dialog class="confirmation-dialog" id="confirmation-dialog" aria-labelledby="confirmation-title">
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar confirmación"><svg class="icon"><use href="#icon-close" /></svg></button>
+      <div class="success-icon"><svg class="icon"><use href="#icon-check" /></svg></div>
+      <span class="eyebrow">SOLICITUD DEMO REGISTRADA</span>
+      <h2 id="confirmation-title">¡Cita solicitada!</h2>
+      <p id="confirmation-message">Hemos guardado tu solicitud en este navegador.</p>
+      <div class="confirmation-summary">
+        <div><span>Tratamiento</span><strong id="summary-service"></strong></div>
+        <div><span>Fecha</span><strong id="summary-date"></strong></div>
+        <div><span>Hora</span><strong id="summary-time"></strong></div>
+        <div><span>Paciente</span><strong id="summary-name"></strong></div>
+      </div>
+      <p class="confirmation-reference" id="confirmation-reference"></p>
+      <div class="dialog-actions"><button class="button button-primary" id="download-calendar" type="button"><svg class="icon"><use href="#icon-calendar" /></svg> Añadir al calendario</button><button class="button button-secondary" type="button" data-close-dialog>Cerrar</button></div>
+      <p class="dialog-note">Esto es una simulación: la clínica no recibirá ni confirmará la cita.</p>
+    </dialog>
+  </body>
+</html>

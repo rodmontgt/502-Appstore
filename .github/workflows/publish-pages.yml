@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "Apps/**"
+      - "dental-landing/**"
       - "scripts/build_legacy_store.py"
       - "store-config.json"
       - "supported-languages.json"
@@ -28,6 +29,19 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: dental-landing/package-lock.json
+
+      - name: Build Lumina Dental landing
+        working-directory: dental-landing
+        run: |
+          npm ci
+          npm run build
+
       - name: Build v2 store catalog
         uses: IceWhaleTech/build-appstore-action@v1
         with:
@@ -43,8 +57,9 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site
+          mkdir -p _site/dental-landing
           cp -R dist/. _site/
+          cp -R dental-landing/dist/. _site/dental-landing/
           cp -R Apps _site/Apps
           cp store-config.json supported-languages.json category-list.json recommend-list.json _site/
           cp CNAME _site/CNAME
